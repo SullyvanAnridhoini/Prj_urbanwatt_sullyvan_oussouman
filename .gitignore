@@ -1,0 +1,6 @@
+.env
+*.dump
+*.sql.gz
+sauvegardes/*.dump
+__pycache__/
+node_modules/
