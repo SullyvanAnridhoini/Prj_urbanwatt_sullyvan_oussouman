@@ -8,11 +8,9 @@ Les données sont un jeu fictif dédié à l'enseignement (aucune donnée person
 
 | Membre | Contribution |
 |---|---|
-| Nom 1 | Analyse des CSV, MCD/MLD, dictionnaire de données |
-| Nom 2 | Schéma SQL, import, vérifications, index |
-| Nom 3 | Requêtes SQL (`sql/03_requetes.sql`) |
-| Nom 4 | API et portail web |
-| Nom 5 | Sécurité, sauvegarde/restauration, tests |
+| Ousmane Niang | MLD et dictionnaire de données, schéma SQL, import des CSV, vérifications et index, requêtes SQL, captures |
+| Sullyvan Anridhoini | Docker Compose, rôle applicatif, secrets, API, portail web, sauvegarde/restauration, tests, README, plan de tâches |
+| Les deux | MCD, documentation, soutenance |
 
 Détail et planning : voir [`docs/plan_taches.md`](docs/plan_taches.md).
 
@@ -22,7 +20,7 @@ urbanwatt/
 ├── README.md        Présentation et instructions de lancement
 ├── data/            Les 9 fichiers CSV sources (noms d'origine conservés)
 ├── docs/            Besoin, règles de gestion, MCD, MLD, dictionnaire, tests, captures
-├── sql/             01_schema.sql, 02_verifications.sql, 03_requetes.sql, index
+├── sql/             01_schema.sql, 02_verifications.sql, 03_requetes.sql,  index
 ├── app/             Code source de l'API et du portail, dépendances
 ├── infra/           Docker Compose, .env.example, config proxy éventuelle
 └── sauvegardes/     Procédure et preuve de restauration (sans dump de données réelles)
