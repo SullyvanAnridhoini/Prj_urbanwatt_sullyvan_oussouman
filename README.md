@@ -8,8 +8,8 @@ Les données sont un jeu fictif dédié à l'enseignement (aucune donnée person
 
 | Membre | Contribution |
 |---|---|
-| Ousmane Niang | MLD et dictionnaire de données, schéma SQL, import des CSV, vérifications et index, requêtes SQL, captures |
-| Sullyvan Anridhoini | Docker Compose, rôle applicatif, secrets, API, portail web, sauvegarde/restauration, tests, README, plan de tâches |
+| Sullyvan Anridhoini | MLD et dictionnaire de données, schéma SQL, import des CSV, vérifications et index, requêtes SQL, captures |
+| Ousmane Niang | Docker Compose, rôle applicatif, secrets, API, portail web, sauvegarde/restauration, tests, README, plan de tâches |
 | Les deux | MCD, documentation, soutenance |
 
 Détail et planning : voir [`docs/plan_taches.md`](docs/plan_taches.md).
