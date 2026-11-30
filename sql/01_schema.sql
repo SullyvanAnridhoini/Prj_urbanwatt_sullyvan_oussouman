@@ -103,3 +103,7 @@ ALTER TABLE interventions
     ADD CONSTRAINT ck_interventions_statut_fin
     CHECK ((statut = 'en_cours' AND date_fin IS NULL)
         OR (statut = 'terminee' AND date_fin IS NOT NULL));
+
+-- Unicité des e-mails (vérifiée : 0 doublon dans les données)
+ALTER TABLE clients      ADD CONSTRAINT uq_clients_email      UNIQUE (email);
+ALTER TABLE techniciens  ADD CONSTRAINT uq_techniciens_email  UNIQUE (email);
