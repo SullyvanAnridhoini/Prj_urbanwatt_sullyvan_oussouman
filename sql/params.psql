@@ -1,0 +1,10 @@
+\pset pager off
+\set station_lil 'ST-LIL'
+\set station_tou 'ST-TOU'
+\set station_lyo 'ST-LYO'
+\set station_bor 'ST-BOR'
+\set station_nan 'ST-NAN'
+\set vehicule_1  'ESSAI-0001'
+\set vehicule_7  'ESSAI-0007'
+\set borne_nan   'BR-NAN-01'
+\set client_id   10

@@ -1,0 +1,11 @@
+-- URBANWATT - import des 9 CSV (séparateur ; , en-tête, cellule vide = NULL)
+-- Ordre imposé par les clés étrangères.
+\copy stations          FROM '/data/stations.csv'          WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy bornes            FROM '/data/bornes.csv'            WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy clients           FROM '/data/clients.csv'           WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy vehicules         FROM '/data/vehicules.csv'         WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy techniciens       FROM '/data/techniciens.csv'       WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy sessions_recharge FROM '/data/sessions_recharge.csv' WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy paiements         FROM '/data/paiements.csv'         WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy incidents         FROM '/data/incidents.csv'         WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
+\copy interventions     FROM '/data/interventions.csv'     WITH (FORMAT csv, DELIMITER ';', HEADER true, NULL '')
