@@ -1,52 +1,33 @@
-# URBANWATT : plateforme de recharge électrique
+# URBANWATT — Plateforme de supervision de recharge électrique
 
-Prototype de gestion d'un réseau de stations de recharge pour véhicules électriques : base PostgreSQL, requêtes d'analyse SQL, API et portail web minimal, sécurité et sauvegarde.
+Prototype centralisé de gestion et de supervision d'un réseau de stations et bornes de recharge pour véhicules électriques (base de données PostgreSQL, scripts d'analyse SQL, API REST Flask et portail web de consultation)[cite: 2, 11, 12].
 
-Les données sont un jeu fictif dédié à l'enseignement (aucune donnée personnelle réelle).
+---
 
-## Équipe
+## Équipe et répartition des tâches
 
-| Membre | Contribution |
-|---|---|
-| Sullyvan Anridhoini | MLD et dictionnaire de données, schéma SQL, import des CSV, vérifications et index, requêtes SQL, captures |
-| Ousmane Niang | Docker Compose, rôle applicatif, secrets, API, portail web, sauvegarde/restauration, tests, README, plan de tâches |
-| Les deux | MCD, documentation, soutenance |
+* **Membre 1 (SQL & Modélisation) — Sullyvan :**
+  * Analyse des fichiers CSV, règles de gestion, MCD, MLD et dictionnaire de données (`docs/`).
+  * Création du schéma relationnel et des contraintes (`sql/01_schema.sql`).
+  * Import des 9 fichiers CSV, scripts de vérification et indexation (`sql/02_verifications.sql`).
+  * Rédaction et exécution des requêtes d'exploitation SQL (`sql/03_requetes.sql`).
+* **Membre 2 (Infrastructure, Application & Sécurité) — Ousmane  :**
+  * Déploiement Docker Compose (PostgreSQL + pgAdmin) et gestion sécurisée des variables d'environnement (`infra/`).
+  * Création du rôle applicatif à droits limités (`urbanwatt_app`).
+  * Développement de l'API REST Flask (`GET /api/stations`, `GET /api/stations/{id}/bornes`) et du portail web (`app/`).
+  * Procédure de sauvegarde (`pg_dump`), test de restauration (`sauvegardes/`), stratégie de tests et rapport de validation (`docs/`).
 
-Détail et planning : voir [`docs/plan_taches.md`](docs/plan_taches.md).
+---
 
-## Arborescence
+## Arborescence du projet
 
-urbanwatt/
-├── README.md        Présentation et instructions de lancement
-├── data/            Les 9 fichiers CSV sources (noms d'origine conservés)
-├── docs/            Besoin, règles de gestion, MCD, MLD, dictionnaire, tests, captures
-├── sql/             01_schema.sql, 02_verifications.sql, 03_requetes.sql,  index
-├── app/             Code source de l'API et du portail, dépendances
-├── infra/           Docker Compose, .env.example, config proxy éventuelle
-└── sauvegardes/     Procédure et preuve de restauration (sans dump de données réelles)
-
-## Prérequis
-
-- PostgreSQL et pgAdmin (ou Docker + Docker Compose)
-- Git
-- Environnement de l'API (à préciser : Python ou Node.js)
-
-## Lancement
-
-1. Copier `infra/.env.example` en `.env` et renseigner les valeurs (ne jamais commiter `.env`).
-2. Démarrer la base : `docker compose -f infra/docker-compose.yml up -d`
-3. Créer le schéma : exécuter `sql/01_schema.sql`
-4. Importer les 9 CSV dans l'ordre des clés étrangères (procédure dans `sql/`)
-5. Vérifier l'import : exécuter `sql/02_verifications.sql`
-6. Lancer l'application (voir `app/`)
-7. Ouvrir le portail : `http://localhost:<port>`
-
-## Sauvegarde / restauration
-
-Voir `sauvegardes/` : sauvegarde avec `pg_dump`, restauration dans une base de test distincte, comparaison des nombres de lignes avant/après.
-
-## Sécurité
-
-- Secrets et mots de passe hors du dépôt Git (`.env` ignoré, `.env.example` fourni)
-- Rôle applicatif avec permissions minimales
-- Requêtes paramétrées dans l'API
+```text
+Prj_urbanwatt_sullyvan_oussouman/
+├── app/                # API Flask et interface web statique (HTML/JS)
+├── data/               # 9 jeux de données CSV fournis
+├── docs/               # MCD, MLD, dictionnaire de données, stratégie et rapport de tests
+├── infra/              # Docker Compose (Postgres + pgAdmin) et .env.example
+├── sauvegardes/        # Procédure de sauvegarde/restauration et preuves
+├── sql/                # Schéma SQL, import, vérifications, index et requêtes
+├── .gitignore          # Exclusion des secrets (.env) et fichiers de dump
+└── README.md           # Présentation générale et guide de lancement

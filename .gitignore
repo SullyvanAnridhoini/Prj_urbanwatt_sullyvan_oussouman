@@ -1,6 +1,7 @@
 .env
-*.dump
-*.sql.gz
+*.env
+infra/.env
 sauvegardes/*.dump
+sauvegardes/*.sql
 __pycache__/
-node_modules/
+*.pyc
