@@ -42,7 +42,7 @@ Toutes les associations du MCD sont de type 1,N (ou 1,0..1). Dans ce cas, on met
 
 **Clés étrangères** : les 8 colonnes # ci-dessus, pour qu'on ne puisse pas avoir une session sans borne, un paiement sans session, etc.
 
-**UNIQUE** : code_station, code_borne, immatriculation (identifiants uniques demandés par le sujet), et paiements.id_session (un seul paiement par session).
+**UNIQUE** : code_station, code_borne, immatriculation, clients.email, techniciens.email (les trois premiers sont demandés par le sujet ; les e-mails sont uniques dans les données, vérifié : 0 doublon), et paiements.id_session (un seul paiement par session).
 
 **NOT NULL** : toutes les clés étrangères et les champs d'identification. Sont autorisés à être NULL : sessions_recharge.fin_session, energie_kwh, cout_eur (une session annulée n'a ni fin, ni énergie, ni coût), incidents.date_resolution (incident ouvert) et interventions.date_fin (intervention en cours).
 
